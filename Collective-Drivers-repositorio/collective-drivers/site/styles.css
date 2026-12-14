@@ -1,0 +1,128 @@
+:root {
+  font-family: "Barlow Condensed", sans-serif;
+  color: #000;
+  background: #fff;
+  --yellow: #ffe00e;
+  --blue: #0277bd;
+  --green: #18a881;
+  --orange: #e95e45;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #0082c5; outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+
+.desktop-layout {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1024.5 / 8324.25;
+  container-type: inline-size;
+}
+
+.canva-artwork { display: block; width: 100%; height: auto; }
+.art-anchor, .art-link, .agenda-overlay { position: absolute; }
+.art-link:focus-visible { outline-offset: 0; }
+.agenda-overlay {
+  display: grid;
+  align-content: center;
+  padding-inline: 1.2cqw;
+  font-size: 2.4cqw;
+  line-height: 1.1;
+  font-weight: 600;
+  white-space: pre-line;
+  overflow: auto;
+}
+.agenda-overlay.time { padding-inline: .4cqw; text-align: center; }
+.agenda-overlay:empty { display: none; }
+
+.mobile-content { display: none; }
+
+@media (max-width: 767px) {
+  .desktop-layout { display: none; }
+  .mobile-content { display: block; }
+  .mobile-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    padding: .8rem 1.25rem 1.15rem;
+    background: var(--yellow);
+  }
+  .mobile-nav img { width: 96px; }
+  .mobile-nav nav { display: flex; flex-wrap: wrap; gap: .3rem .8rem; width: 100%; order: 1; }
+  .mobile-nav nav a { font-weight: 700; text-decoration: none; }
+  .language { margin-left: auto; font-weight: 600; }
+  .button {
+    display: inline-block;
+    width: fit-content;
+    padding: .4em .85em .5em;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .mobile-content section {
+    display: grid;
+    gap: 1rem;
+    padding: 2.3rem clamp(1.25rem, 6vw, 3rem);
+    font-size: 1.16rem;
+  }
+  .mobile-content section h1, .mobile-content section h2 {
+    font-weight: 500;
+    font-size: clamp(2.2rem, 9vw, 4.4rem);
+    line-height: .92;
+    text-transform: uppercase;
+  }
+  .mobile-content section h1 strong, .mobile-content section h2 strong { display: block; font-weight: 900; }
+  .event { display: flex; flex-wrap: wrap; gap: .25rem .65rem; font-weight: 600; }
+  .event span { color: #006a9f; }
+  .hero img { width: min(100%, 32rem); justify-self: center; }
+  .initiative { background: var(--blue); color: #fff; }
+  .initiative img, .why img { width: clamp(130px, 44%, 250px); }
+  .why img { justify-self: end; }
+  .about img { width: 100%; max-height: 22rem; object-fit: cover; object-position: center; }
+  .about ul { margin: 0; padding-left: 1.25em; }
+  .agenda-intro, .travel, .partners { color: #fff; text-align: center; }
+  .agenda-intro { background: #005683; }
+  .agenda-intro nav { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .agenda-intro .button { border: 1px solid currentColor; }
+  .mobile-content section.agenda-day { padding: 0 0 1.25rem; }
+  .agenda-day header {
+    background: #000;
+    color: #fff;
+    padding: 1.25rem;
+    display: grid;
+    gap: .65rem;
+  }
+  .agenda-day img { width: 100%; max-height: 15rem; object-fit: cover; }
+  .agenda-day h3 { color: var(--day-color); margin-top: .3em; }
+  .agenda-day table { border-collapse: separate; border-spacing: .7rem; table-layout: fixed; width: calc(100% - 1rem); margin-inline: .5rem; }
+  .agenda-day th { text-align: left; }
+  .agenda-day th:first-child { width: 25%; }
+  .agenda-day td { background: var(--day-color); padding: .65rem; height: 3.25rem; overflow-wrap: anywhere; white-space: pre-line; }
+  .day-1 { --day-color: var(--yellow); }
+  .day-2 { --day-color: var(--green); }
+  .day-3 { --day-color: #319cdc; }
+  .travel { background: #963723; }
+  .travel-tips article { background: #000; color: #fff; padding: 1.1rem; }
+  .travel-tips article h2 { margin-bottom: .5rem; font-size: 1.7rem; }
+  .partners { background: #005449; min-height: 15rem; place-content: center; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (max-width: 767px) {
+  .agenda-intro, .travel, .partners {
+    background-position: center;
+    background-size: cover;
+    text-shadow: 0 1px 4px #000;
+  }
+  .agenda-intro { background-image: linear-gradient(#0004, #0004), url("assets/mobile-bg-agenda.webp"); }
+  .travel { background-image: linear-gradient(#0005, #0005), url("assets/mobile-bg-travel.webp"); }
+  .partners { background-image: linear-gradient(#0004, #0004), url("assets/mobile-bg-partners.webp"); }
+}
