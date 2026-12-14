@@ -41,7 +41,31 @@ async function populateAgenda() {
   }
 }
 
+async function populateSiteLinks() {
+  try {
+    const response = await fetch("site-links.json");
+    if (!response.ok) throw new Error("The site links could not be loaded.");
+    const links = await response.json();
+    for (const element of document.querySelectorAll("[data-site-link]")) {
+      const target = links[element.dataset.siteLink]?.trim();
+      if (!target) continue;
+      const url = new URL(target, document.baseURI);
+      if (!["http:", "https:"].includes(url.protocol)) continue;
+      element.href = url.href;
+      element.removeAttribute("aria-disabled");
+    }
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+document.querySelector(".desktop-layout").addEventListener("click", (event) => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (anchor?.hash === window.location.hash) scrollToSection();
+});
+
 desktop.addEventListener("change", layoutChanged);
 window.addEventListener("hashchange", scrollToSection);
 layoutChanged();
 populateAgenda();
+populateSiteLinks();
